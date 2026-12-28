@@ -1,278 +1,175 @@
-/* Prayer Tracker — shared stylesheet
-   Brand color #009000 is IslamicGreen from Assets.xcassets.
-   Hero gradient mirrors the app's welcome screen. */
+/* Prayer Tracker, gemeinsames Stylesheet.
+   Farben und Schrift wie in den Bildern für den App Store. Oben das Grün der
+   Kuppel aus dem Titelfilm, darunter fast schwarz, damit die App hervortritt. */
 
-:root {
-    --brand: #009000;
-    --brand-dark: #00b300;
-    --hero-from: #051f1a;
-    --hero-to: #00664d;
-
-    --text: #1a1a1a;
-    --text-muted: #5c5c5c;
-    --bg: #ffffff;
-    --bg-alt: #f6f7f6;
-    --border: #e3e5e3;
-    --card: #ffffff;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .06);
-
-    --radius: 14px;
-    --radius-lg: 22px;
-    --content: 940px;
-    --narrow: 680px;
-
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
-            Helvetica, Arial, sans-serif;
+@font-face {
+    font-family: Jakarta;
+    src: url(fonts/jakarta-800-latin-ext.woff2) format("woff2");
+    font-weight: 800;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
+}
+@font-face {
+    font-family: Jakarta;
+    src: url(fonts/jakarta-800-latin.woff2) format("woff2");
+    font-weight: 800;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --brand: #2fb62f;
-        --text: #f2f3f2;
-        --text-muted: #a0a4a0;
-        --bg: #0e100f;
-        --bg-alt: #171a18;
-        --border: #2a2e2b;
-        --card: #171a18;
-        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .35);
-    }
+:root {
+    color-scheme: dark;
+    --page: #0a100c;
+    --page-end: #0d1610;
+    --panel: rgba(255, 255, 255, .05);
+    --text: #fff;
+    --soft: rgba(255, 255, 255, .78);
+    --line: rgba(255, 255, 255, .14);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--page); }
 
 body {
     margin: 0;
-    font-family: var(--font);
-    font-size: 17px;
-    line-height: 1.6;
+    font: 18px/1.6 var(--font);
     color: var(--text);
-    background: var(--bg);
+    background: linear-gradient(var(--page), var(--page-end));
     -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { line-height: 1.2; letter-spacing: -.02em; margin: 0 0 .5em; }
-h1 { font-size: 44px; font-weight: 700; }
-h2 { font-size: 30px; font-weight: 700; }
-h3 { font-size: 19px; font-weight: 600; }
-p { margin: 0 0 1em; }
-
-a { color: var(--brand); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-.wrap { max-width: var(--content); margin: 0 auto; padding: 0 22px; }
-.wrap-narrow { max-width: var(--narrow); margin: 0 auto; padding: 0 22px; }
-
-section { padding: 60px 0; }
-
-/* ---------- Language switch ---------- */
-
-.langbar {
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
-    font-size: 14px;
+h1, h2, h3 {
+    font-family: Jakarta, var(--font);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.08;
+    margin: 0 0 .45em;
+    text-wrap: balance;
 }
-.langbar .wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 46px;
-    gap: 16px;
+h1 { font-size: clamp(42px, 6vw, 76px); }
+h2 { font-size: clamp(32px, 4.2vw, 52px); }
+h3 { font-size: 21px; letter-spacing: -.02em; line-height: 1.25; }
+p { margin: 0 0 1em; color: var(--soft); }
+img { max-width: 100%; height: auto; }
+a { color: var(--text); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 6px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+.wrap-narrow { max-width: 700px; margin: 0 auto; padding: 72px 28px; }
+
+/* ---------- Kopfzeile ---------- */
+
+.langbar { font-size: 16px; }
+.langbar .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 60px; gap: 16px; }
+.langbar a { text-decoration: none; }
+.langbar a:hover { text-decoration: underline; }
+.langbar .home { font-weight: 600; }
+.langbar span { display: flex; gap: 16px; color: var(--soft); }
+
+/* Auf der Startseite liegt die Kopfzeile über dem Film. */
+.sky { position: relative; }
+.sky .langbar { position: absolute; inset: 0 0 auto; z-index: 1; }
+
+/* ---------- Titelfilm ---------- */
+
+.film {
+    display: block;
+    width: 100%;
+    height: clamp(340px, 42.9vw, 760px);
+    object-fit: cover;
+    /* Das Kuppelgrün läuft in die dunkle Seite aus. */
+    -webkit-mask-image: linear-gradient(#000 70%, transparent);
+    mask-image: linear-gradient(#000 70%, transparent);
 }
-.langbar a { color: var(--text-muted); }
-.langbar .home { font-weight: 600; color: var(--text); }
-.langbar .home:hover { color: var(--brand); }
-
-/* ---------- Hero ---------- */
-
-.hero {
-    background: linear-gradient(140deg, var(--hero-from) 0%, var(--hero-to) 55%, var(--hero-from) 100%);
+.film-button {
+    position: absolute;
+    right: 24px;
+    bottom: 28px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .16);
     color: #fff;
-    text-align: center;
-    padding: 68px 0 76px;
-}
-.hero img.icon {
-    width: 118px; height: 118px;
-    margin-bottom: 22px;
-    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .35));
-}
-.hero h1 { color: #fff; margin-bottom: 14px; }
-.hero .tagline {
-    font-size: 20px;
-    color: rgba(255, 255, 255, .88);
-    max-width: 520px;
-    margin: 0 auto 30px;
-}
-.hero .meta {
-    margin-top: 20px;
-    font-size: 14px;
-    color: rgba(255, 255, 255, .6);
-}
-
-/* ---------- App Store badge ----------
-   Apple's official badge artwork. Per the marketing guidelines it must not be
-   recoloured, cropped or redrawn — only scaled. White lockup on the dark hero. */
-
-.appstore {
-    display: inline-block;
-    transition: transform .15s ease;
-}
-.appstore:hover { transform: translateY(-2px); text-decoration: none; }
-.appstore img {
-    height: 54px;
-    width: auto;
-    display: block;
-}
-
-/* ---------- Screenshots ---------- */
-
-/* Wider than --content so four shots fit side by side on desktop
-   (4 x 232px + 3 x 20px gap = 988px). Scrolls horizontally below that. */
-.shots {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    overflow-x: auto;
-    padding: 4px 22px 22px;
-    scroll-snap-type: x mandatory;
-    max-width: 1080px;
-    margin: 0 auto;
-    scrollbar-width: thin;
-}
-/* justify-content: center would clip the first item once the row overflows */
-@media (max-width: 1080px) {
-    .shots { justify-content: flex-start; }
-}
-.shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: center; text-align: center; }
-/* height: auto is required — the width/height attributes on the <img> reserve
-   layout space, but without this the intrinsic height would win over the CSS
-   width and stretch the shot. */
-.shots img {
-    width: 232px;
-    height: auto;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    display: block;
-}
-.shots figcaption { font-size: 14px; color: var(--text-muted); margin-top: 10px; }
-
-/* ---------- Features ---------- */
-
-.features { background: var(--bg-alt); }
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
-    gap: 18px;
-    margin-top: 34px;
-}
-.feature {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px;
-}
-.feature h3 { margin-bottom: 6px; }
-.feature p { margin: 0; color: var(--text-muted); font-size: 15px; }
-.feature .ico { font-size: 24px; line-height: 1; display: block; margin-bottom: 12px; }
-
-/* ---------- Privacy highlight ---------- */
-
-.privacy-note {
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--brand);
-    border-radius: var(--radius);
-    background: var(--card);
-    padding: 26px 28px;
-}
-.privacy-note h2 { font-size: 24px; }
-.privacy-note p:last-child { margin-bottom: 0; }
-
-/* ---------- Support page ---------- */
-
-.contact-card {
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 26px 28px;
-    margin-bottom: 20px;
-}
-.contact-card h2 { font-size: 22px; margin-bottom: 8px; }
-.contact-card .mail {
-    display: inline-block;
-    font-size: 19px;
-    font-weight: 600;
-    margin-top: 4px;
-    word-break: break-all;
-}
-.reply-time { font-size: 15px; color: var(--text-muted); margin-top: 12px; }
-
-details {
-    border-bottom: 1px solid var(--border);
-    padding: 16px 0;
-}
-details:first-of-type { border-top: 1px solid var(--border); }
-details summary {
     cursor: pointer;
-    font-weight: 600;
-    font-size: 17px;
-    list-style: none;
+}
+.film-button svg { display: block; margin: auto; fill: currentColor; }
+
+/* ---------- Startseite ---------- */
+
+.hero, .row { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.hero { padding-top: 24px; padding-bottom: 96px; }
+.hero p, .row p { max-width: 30em; }
+.appstore { display: inline-block; margin-top: 8px; }
+.appstore img { height: 54px; width: auto; display: block; }
+.meta { margin-top: 18px; font-size: 16px; }
+
+.row { padding: 88px 0; border-top: 1px solid var(--line); }
+.row.flip > :first-child { order: 2; }
+.phone { display: block; width: 310px; margin: 0 auto; }
+.hero .phone { width: 340px; }
+
+.widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 430px; margin: 0 auto; }
+.widgets img { display: block; border-radius: 34px; }
+.widgets img:first-child { grid-column: span 2; }
+
+.watch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.watch img { display: block; border-radius: 21% / 17%; }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 80px 0; border-top: 1px solid var(--line); }
+.facts p { font-size: 17px; margin: 0; }
+
+/* ---------- Support ---------- */
+
+.contact-card { background: var(--panel); border-radius: 22px; padding: 28px 30px; margin-bottom: 20px; color: var(--soft); }
+.contact-card h2 { font-size: 26px; color: var(--text); }
+.contact-card .mail { display: inline-block; font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.contact-card .reply-time { font-size: 16px; margin: 12px 0 0; }
+.contact-card ul { margin-bottom: 0; }
+
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { border-top: 1px solid var(--line); }
+details summary {
     display: flex;
     justify-content: space-between;
-    gap: 14px;
     align-items: baseline;
+    gap: 14px;
+    padding: 18px 0;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
 }
 details summary::-webkit-details-marker { display: none; }
-details summary::after {
-    content: "+";
-    color: var(--brand);
-    font-size: 22px;
-    font-weight: 400;
-    line-height: 1;
-    flex-shrink: 0;
-}
+details summary::after { content: "+"; font-size: 24px; font-weight: 400; line-height: 1; flex-shrink: 0; }
 details[open] summary::after { content: "−"; }
-details .answer { padding-top: 10px; color: var(--text-muted); }
-details .answer p:last-child { margin-bottom: 0; }
+details .answer { padding-bottom: 8px; color: var(--soft); }
 
-/* ---------- Privacy page ---------- */
+/* ---------- Datenschutz ---------- */
 
-.policy h2 {
-    font-size: 26px;
-    margin-top: 48px;
-    padding-top: 28px;
-    border-top: 1px solid var(--border);
-}
+.policy { color: var(--soft); }
+.policy h1, .policy h2, .policy h3 { color: var(--text); }
+.policy h1 { font-size: clamp(36px, 5vw, 56px); }
+.policy h2 { font-size: 34px; margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
 .policy h2:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
-.policy h3 { font-size: 18px; margin-top: 26px; }
-.policy .updated { color: var(--text-muted); font-size: 15px; }
+.policy h3 { margin-top: 30px; }
+.policy .updated { font-size: 16px; }
 
-/* ---------- Footer ---------- */
+/* ---------- Fußzeile ---------- */
 
-footer {
-    border-top: 1px solid var(--border);
-    background: var(--bg-alt);
-    padding: 34px 0;
-    font-size: 15px;
-    color: var(--text-muted);
-}
-footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 14px; }
-footer .credit { margin: 0; font-size: 14px; }
-footer .credit a { color: var(--text-muted); text-decoration: underline; }
+footer { border-top: 1px solid var(--line); padding: 38px 0 56px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 16px; font-size: 16px; }
+footer .credit { margin: 0; font-size: 15px; }
+footer .credit a { color: inherit; }
 
-/* ---------- Mobile ---------- */
-
-@media (max-width: 768px) {
-    h1 { font-size: 32px; }
-    h2 { font-size: 25px; }
-    body { font-size: 16px; }
-    section { padding: 44px 0; }
-    .hero { padding: 46px 0 54px; }
-    .hero img.icon { width: 94px; height: 94px; }
-    .hero .tagline { font-size: 18px; }
-    .shots { gap: 14px; padding-inline: 22px; }
-    .shots img { width: 200px; }
-    .appstore img { height: 48px; }
-    .contact-card, .privacy-note { padding: 20px; }
+@media (max-width: 760px) {
+    body { font-size: 17px; }
+    .wrap-narrow { padding: 48px 28px; }
+    .hero, .row, .facts { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding-top: 8px; padding-bottom: 64px; }
+    .row { padding: 64px 0; }
+    .row.flip > :first-child { order: 0; }
+    .phone, .hero .phone { width: 280px; }
+    .facts { padding: 60px 0; gap: 30px; }
 }

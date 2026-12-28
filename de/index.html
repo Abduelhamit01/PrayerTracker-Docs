@@ -3,134 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prayer Tracker — Deine Gebete im Blick</title>
-<meta name="description" content="Prayer Tracker hilft dir, die fünf täglichen Gebete zu verfolgen: Streaks, Gebetszeiten, Qibla-Kompass, Ramadan-Tracker und Widgets. Alles bleibt auf deinem Gerät.">
-<meta name="theme-color" content="#009000">
+<title>Prayer Tracker: deine fünf Gebete im Blick</title>
+<meta name="description" content="Gebetszeiten für deine Stadt, Fardh und Sunnah zum Abhaken, Ramadan, Widgets und Apple Watch. Ohne Werbung, ohne Konto, ohne Tracking.">
+<meta name="theme-color" content="#0a100c">
 <link rel="canonical" href="https://abduelhamit01.github.io/PrayerTracker-Docs/de/">
+<link rel="alternate" hreflang="en" href="https://abduelhamit01.github.io/PrayerTracker-Docs/">
+<link rel="alternate" hreflang="de" href="https://abduelhamit01.github.io/PrayerTracker-Docs/de/">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../images/icon.png">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Prayer Tracker — Deine Gebete im Blick">
-<meta property="og:description" content="Streaks, Gebetszeiten, Qibla-Kompass, Ramadan-Tracker und Widgets. Alles bleibt auf deinem Gerät.">
+<meta property="og:title" content="Prayer Tracker: deine fünf Gebete im Blick">
+<meta property="og:description" content="Gebetszeiten für deine Stadt, Fardh und Sunnah zum Abhaken, Ramadan, Widgets und Apple Watch. Ohne Werbung, ohne Konto, ohne Tracking.">
 <meta property="og:url" content="https://abduelhamit01.github.io/PrayerTracker-Docs/de/">
-<meta property="og:image" content="https://abduelhamit01.github.io/PrayerTracker-Docs/images/icon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://abduelhamit01.github.io/PrayerTracker-Docs/images/teilen.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
-<div class="langbar">
-    <div class="wrap">
-        <a class="home" href="./">Prayer Tracker</a>
-        <span><a href="../">EN</a> · <strong>DE</strong></span>
+<div class="sky">
+    <div class="langbar">
+        <div class="wrap">
+            <a class="home" href="./">Prayer Tracker</a>
+            <span><a href="../" lang="en">EN</a><strong>DE</strong></span>
+        </div>
     </div>
+    <video class="film" muted loop playsinline poster="../images/himmel.jpg" src="../images/himmel.mp4" preload="metadata" aria-label="Prayer Tracker: Nachthimmel mit Mond und Sternschnuppen"></video>
+    <button class="film-button" type="button" hidden data-stop="Film anhalten" data-play="Film abspielen">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path></path></svg>
+    </button>
 </div>
 
-<header class="hero">
-    <div class="wrap">
-        <img class="icon" src="../images/icon.png" alt="Prayer-Tracker-App-Icon">
-        <h1>Prayer Tracker</h1>
-        <p class="tagline">Deine spirituelle Begleitung für ein achtsames Gebetsleben.</p>
+<header class="wrap hero">
+    <div>
+        <h1>Fünf Gebete im Blick</h1>
+        <p>Gebetszeiten für deine Stadt, Fardh und Sunnah zum Abhaken und ein ruhiger Überblick über deinen Monat.</p>
         <a class="appstore" href="https://apps.apple.com/de/app/prayer-tracker-track-prayers/id6758096588">
             <img src="../images/app-store-badge-de.svg" alt="Laden im App Store" width="162" height="54">
         </a>
-        <p class="meta">Kostenlos · iPhone · Deutsch, English, Türkçe</p>
+        <p class="meta">Kostenlos, ohne Werbung und ohne Konto. Für iPhone, iPad und Apple Watch.</p>
     </div>
+    <img class="phone" src="../images/de-start.webp" width="675" height="1380" alt="Startseite: der Tag als Bogen mit Countdown und die fünf Gebete">
 </header>
 
-<section>
-    <div class="wrap">
-        <h2 style="text-align:center">Ein Blick in die App</h2>
-    </div>
-    <div class="shots">
-        <figure>
-            <img src="../images/screen-home.png" width="700" height="1517" loading="lazy"
-                 alt="Der Startbildschirm mit Live-Countdown bis zum nächsten Gebet und den fünf Tagesgebeten samt Uhrzeiten">
-            <figcaption>Die Gebete des Tages</figcaption>
-        </figure>
-        <figure>
-            <img src="../images/screen-history.png" width="700" height="1517" loading="lazy"
-                 alt="Der Verlauf mit Gebetsstatistiken, aktueller und bester Serie sowie einer Liste nachzuholender Gebete">
-            <figcaption>Verlauf &amp; Streaks</figcaption>
-        </figure>
-        <figure>
-            <img src="../images/screen-qibla.png" width="700" height="1517" loading="lazy"
-                 alt="Der Qibla-Kompass, dessen Pfeil nach Mekka zeigt">
-            <figcaption>Qibla-Kompass</figcaption>
-        </figure>
-        <figure>
-            <img src="../images/screen-ramadan.png" width="700" height="1517" loading="lazy"
-                 alt="Der Ramadan-Bildschirm mit Countdown bis Ramadan und den Fastentagen als Zeitleiste">
-            <figcaption>Ramadan-Tracker</figcaption>
-        </figure>
-    </div>
-</section>
-
-<section class="features">
-    <div class="wrap">
-        <h2 style="text-align:center">Was die App kann</h2>
-        <div class="feature-grid">
-            <div class="feature">
-                <span class="ico">🕌</span>
-                <h3>Jedes Gebet festhalten</h3>
-                <p>Hake die fünf täglichen Gebete ab — Fardh und Sunnah getrennt, damit du genau siehst, was du gebetet hast.</p>
-            </div>
-            <div class="feature">
-                <span class="ico">🔥</span>
-                <h3>Streaks &amp; Statistiken</h3>
-                <p>Deine aktuelle und deine beste Serie, dazu Quoten für die letzte Woche, die letzten 30 Tage und insgesamt.</p>
-            </div>
-            <div class="feature">
-                <span class="ico">📅</span>
-                <h3>Verlaufskalender</h3>
-                <p>Eine farbcodierte Monatsansicht deiner Tage, mit Nachhol-Liste für die Gebete, die du verpasst hast.</p>
-            </div>
-            <div class="feature">
-                <span class="ico">⏱️</span>
-                <h3>Live-Countdown</h3>
-                <p>Du siehst jederzeit in Echtzeit, wie lange es bis zum nächsten Gebet dauert.</p>
-            </div>
-            <div class="feature">
-                <span class="ico">🧭</span>
-                <h3>Qibla-Kompass</h3>
-                <p>Finde die Richtung nach Mekka, wo immer du bist — mit Vollbildansicht, wenn es genau sein muss.</p>
-            </div>
-            <div class="feature">
-                <span class="ico">🌙</span>
-                <h3>Ramadan-Tracker</h3>
-                <p>Ein eigener Tab im Ramadan: Fastentage abschließen und den Überblick über nachzuholende Tage behalten.</p>
-            </div>
-            <div class="feature">
-                <span class="ico">📲</span>
-                <h3>Drei Widgets</h3>
-                <p>Nächstes Gebet und alle Gebetszeiten auf dem Home-Bildschirm, dazu ein rundes Widget für den Sperrbildschirm.</p>
-            </div>
-            <div class="feature">
-                <span class="ico">🔔</span>
-                <h3>Benachrichtigungen</h3>
-                <p>Du wirst benachrichtigt, sobald eine Gebetszeit beginnt — Sonnenaufgang inklusive.</p>
-            </div>
-            <div class="feature">
-                <span class="ico">📍</span>
-                <h3>Genaue Gebetszeiten</h3>
-                <p>Wähle deine Stadt nach Land und Region. Die Zeiten stammen vom offiziellen Dienst Diyanet AwqatSalah.</p>
-            </div>
+<main class="wrap">
+    <section class="row">
+        <div>
+            <h2>Einzeln abhaken</h2>
+            <p>Fardh, Sunnah und Witr markierst du getrennt. Kommt die Mitteilung zur Gebetszeit, tippst du dort direkt auf „Gebetet“.</p>
         </div>
-    </div>
-</section>
+        <img class="phone" src="../images/de-abhaken.webp" width="675" height="1380" loading="lazy" alt="Dhuhr aufgeklappt, Sunnah und Fardh sind abgehakt">
+    </section>
 
-<section>
-    <div class="wrap-narrow">
-        <div class="privacy-note">
-            <h2>Deine Daten bleiben auf deinem Gerät</h2>
-            <p>Prayer Tracker hat kein Konto, keine Analyse-Tools, keine Werbe-SDKs und kein Tracking. Alles, was du einträgst, bleibt auf deinen eigenen Geräten.</p>
-            <p>Die einzige Netzwerkanfrage der App holt die Gebetszeiten der Diyanet über meinen eigenen Server. Die App überträgt nur die numerische ID deines gewählten Orts — keine Standortkoordinaten, keine Gerätekennung, keine deiner Gebetsdaten.</p>
-            <p><a href="../privacy.html#deutsch">Vollständige Datenschutzerklärung lesen →</a></p>
+    <section class="row flip">
+        <div>
+            <h2>Dein Weg, dein Tempo</h2>
+            <p>Der Kalender zeigt deinen Monat. Tippe einen Tag an, um Gebete nachzutragen. Kannst du gerade nicht beten, pausierst du deine Serie.</p>
         </div>
-    </div>
-</section>
+        <img class="phone" src="../images/de-verlauf.webp" width="675" height="1380" loading="lazy" alt="Verlauf mit Monatskalender und den Gebeten von heute">
+    </section>
+
+    <section class="row">
+        <div>
+            <h2>Tag für Tag durch den Ramadan</h2>
+            <p>Trage deine Fastentage ein, mit Sahur und Iftar für jeden Tag und dem Mond in seiner echten Phase. Offene Tage holst du später nach.</p>
+        </div>
+        <img class="phone" src="../images/de-ramadan.webp" width="675" height="1380" loading="lazy" alt="Ramadan-Seite mit dem Mond und den Fastentagen">
+    </section>
+
+    <section class="row flip">
+        <div>
+            <h2>Die Zeiten immer dabei</h2>
+            <p>Als Widget auf dem Home-Bildschirm: dein Tag als Bogen, das nächste Gebet oder die Tage bis zum Ramadan.</p>
+        </div>
+        <div class="widgets">
+            <img src="../images/de-widget-1.webp" width="1050" height="492" loading="lazy" alt="Widget mit Tagesbogen und allen Gebetszeiten">
+            <img src="../images/de-widget-2.webp" width="492" height="492" loading="lazy" alt="Widget mit der Zeit bis zum nächsten Gebet">
+            <img src="../images/de-widget-3.webp" width="492" height="492" loading="lazy" alt="Widget mit den Tagen bis zum Ramadan">
+        </div>
+    </section>
+
+    <section class="row">
+        <div>
+            <h2>Auch am Handgelenk</h2>
+            <p>Zeiten ansehen, abhaken und die Qibla finden. Was du auf der Apple Watch abhakst, steht auch auf dem iPhone.</p>
+        </div>
+        <div class="watch">
+            <img src="../images/de-watch-zeiten.webp" width="422" height="514" loading="lazy" alt="Gebetszeiten auf der Apple Watch">
+            <img src="../images/de-watch-abhaken.webp" width="422" height="514" loading="lazy" alt="Dhuhr auf der Apple Watch abhaken">
+            <img src="../images/de-watch-qibla.webp" width="422" height="514" loading="lazy" alt="Qibla auf der Apple Watch">
+        </div>
+    </section>
+
+    <section class="facts">
+        <div>
+            <h3>Deine Daten bleiben bei dir</h3>
+            <p>Was du einträgst, liegt nur auf deinen eigenen Geräten. <a href="../privacy.html#deutsch">Datenschutz lesen</a></p>
+        </div>
+        <div>
+            <h3>Zeiten von Diyanet</h3>
+            <p>Für deine Stadt. Einmal geladen, auch ohne Internet da.</p>
+        </div>
+        <div>
+            <h3>In drei Sprachen</h3>
+            <p>Deutsch, Englisch und Türkisch, hell und dunkel, auch mit großer Schrift gut lesbar.</p>
+        </div>
+    </section>
+</main>
 
 <footer>
     <div class="wrap">
@@ -143,10 +124,11 @@
         </nav>
         <p class="credit">
             Entwickelt von Abdülhamit Oral. Gebetszeiten bereitgestellt von
-            <a href="https://awqatsalah.diyanet.gov.tr/index.html">Diyanet İşleri Başkanlığı — AwqatSalah</a>.
+            <a href="https://awqatsalah.diyanet.gov.tr/index.html">Diyanet İşleri Başkanlığı, AwqatSalah</a>.
         </p>
     </div>
 </footer>
 
+<script src="../film.js"></script>
 </body>
 </html>
