@@ -26,7 +26,9 @@ Statisches HTML und CSS, kein Framework und kein Build-Step. Ausgeliefert über 
 index.html · support.html · privacy.html    Englisch
 de/index.html · de/support.html             Deutsch
 style.css                                   gemeinsames Stylesheet
-images/                                     Icon, Screenshots, App-Store-Badges
+film.js                                     Titelfilm abspielen und anhalten
+fonts/                                      Plus Jakarta Sans für Überschriften (OFL)
+images/                                     Icon, Titelfilm, Bilder der App (de-, en-), App-Store-Badges
 .nojekyll                                   schaltet Jekyll-Verarbeitung ab
 ```
 
